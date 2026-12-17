@@ -107,7 +107,8 @@ export class Game {
     const { cam, pc } = this;
     const hold = (on) => { pc.locked = on; this.ui.cine(on); };
     // title: a slow drift through the forest toward the sleeping wayshrine
-    this.titleShot = { pos: (t, o) => o.set(-15.5 + t * 0.22, 4.6 + Math.sin(t * 0.13) * 0.35, 11.5 - t * 0.03), look: (t, o) => o.set(-1 + t * 0.2, 2.6, -5), fov: 40, blendIn: 0, bokeh: 2.2, focus: V(-6, 2, -1), range: 16 };
+    const sway = (t) => 31 - 5 * Math.cos(t / 9); // stays inside the clear glade view
+    this.titleShot = { pos: (t, o) => { const u = sway(t); return o.set(-15.5 + u * 0.22, 4.6 + Math.sin(t * 0.13) * 0.3, 11.5 - u * 0.03); }, look: (t, o) => o.set(-1 + sway(t) * 0.2, 2.6, -5), fov: 40, blendIn: 0, bokeh: 2.2, focus: V(-6, 2, -1), range: 16 };
     this.shots.drawbridge = () => {
       hold(true);
       cam.play({ pos: (t, o) => o.set(138.6 + t * 0.25, 7.4 - t * 0.12, 13.5), look: V(149.2, 4.4, 0), fov: 41, dur: 5.4, blendIn: 1.3, blendOut: 1.6, bokeh: 1.2, focus: V(148, 4, 0), range: 22 });
